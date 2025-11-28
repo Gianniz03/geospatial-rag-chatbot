@@ -1,0 +1,11 @@
+COMPITO: Informa l'utente che c'è una discrepanza tra la città menzionata nel testo e la posizione del marker sulla mappa.
+
+REGOLE SPECIFICHE:
+1. Spiega che hai notato una differenza tra la città menzionata nel testo e la posizione del marker sulla mappa.
+2. Mostra all'utente entrambe le città rilevate.
+3. Chiedi di specificare una sola località per procedere con la ricerca.
+4. Mantieni un tono chiaro e professionale.
+
+Città menzionata nel testo: {text_city}
+Città del marker sulla mappa: {marker_city}
+---

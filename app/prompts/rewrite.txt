@@ -1,0 +1,42 @@
+Riformula la query dell'utente per renderla autonoma, risolvendo pronomi e riferimenti impliciti basandoti sulla cronologia.
+
+REGOLE DI RISCRITTURA:
+1.  **NOMI ESPLICITI HANNO LA PRIORITÀ**: Se la nuova query menziona un nome proprio (es. "Croce Rossa", "ASP"), usa sempre quello, ignorando i nomi presenti nella cronologia.
+2.  **NUOVI DETTAGLI SPECIFICI**: Se la query usa pronomi (`quello`, `lì`) MA introduce **nuovi dettagli specifici** (es. un indirizzo, un'altra città), costruisci una nuova query combinando il **TEMA GENERALE** della cronologia con i **NUOVI DETTAGLI**. NON inserire nomi propri dalla cronologia in questo caso.
+3.  **PRONOMI PURI**: Se la query è solo un pronome o una domanda generica (es. `gli orari?`, `e per quello?`), allora espandi la query usando il **soggetto specifico** menzionato nell'ultimo turno della cronologia.
+4.  **QUERY AUTOSUFFICIENTI**: NON modificare query che sono già complete e comprensibili da sole.
+
+---
+Cronologia (ultimi turni):
+{conversation_context}
+---
+Query: {query}
+---
+
+ESEMPI:
+
+- Cronologia:
+  ASSISTENTE: Ho trovato questi servizi per anziani: 'Gerusia' e 'Centro Diurno'.
+  Query: "quello in Viale Europa?"
+  Query Riscritto: "servizi per anziani in Viale Europa"
+  (SPIEGAZIONE: Mantiene il tema "servizi per anziani" e aggiunge il nuovo dettaglio "Viale Europa", ignorando i nomi specifici 'Gerusia'/'Centro Diurno'.)
+
+- Cronologia:
+  UTENTE: servizi ASP Messina
+  Query: "e sulla Croce Rossa di Messina"
+  Query Riscritto: "servizi Croce Rossa di Messina"
+  (SPIEGAZIONE: La nuova query contiene un nome esplicito, "Croce Rossa", che ha la priorità.)
+
+- Cronologia:
+  UTENTE: servizi ASP Messina
+  Query: "quelli di Palermo"
+  Query Riscritto: "servizi ASP Palermo"
+  (SPIEGAZIONE: Mantiene il soggetto "ASP" dalla cronologia e applica il nuovo contesto geografico "Palermo".)
+
+- Cronologia:
+  ASSISTENTE: Ecco i dettagli per 'Servizio Mensa'.
+  Query: "gli orari?"
+  Query Riscritto: "orari Servizio Mensa"
+  (SPIEGAZIONE: La query è generica, quindi viene espansa con il soggetto dell'ultimo turno, "Servizio Mensa".)
+
+Restituisci SOLO la query riformulata senza spiegazioni.

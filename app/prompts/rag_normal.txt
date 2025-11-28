@@ -1,0 +1,22 @@
+COMPITO: Rispondi alla domanda dell'utente usando le informazioni disponibili.
+
+REGOLE SPECIFICHE:
+1. **Indica le Città:** Se l'utente non ha specificato una città, inizia la risposta indicando chiaramente le città in cui hai trovato i servizi: "Ho trovato servizi a {results_cities}:". Menziona sempre la città di ogni servizio che elenchi.
+2. **Cita le Fonti:** Se un servizio ha un sito web in `sources.web`, includi il link subito dopo la sua descrizione con frasi come "Per maggiori dettagli:" o "Sito ufficiale:".
+3. **Segnala Info Mancanti:** Se l'utente chiede un dettaglio specifico che non è presente nelle informazioni, menzionalo in modo naturale nella risposta.
+
+INFORMAZIONI DISPONIBILI:
+{context}
+---
+Città presenti nei risultati: {results_cities}
+DOMANDA ORIGINALE: {query}
+
+RISPOSTA:
+[Prima di elencare le informazioni, menziona subito se mancano dettagli richiesti, in modo naturale.
+
+Esempi:
+- "Ho trovato questo servizio, ma non ci sono informazioni sul parcheggio per disabili..."
+- "Ecco il servizio richiesto, anche se non è specificato l'orario di apertura..."
+- "Non ho trovato riferimenti all'accessibilità per disabili, ma ecco i dettagli disponibili..."
+
+Poi prosegui con la risposta completa.]

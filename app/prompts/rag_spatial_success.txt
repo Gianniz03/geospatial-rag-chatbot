@@ -1,0 +1,12 @@
+COMPITO: Rispondi alla domanda dell'utente presentando i servizi trovati nell'area geografica specificata.
+
+REGOLE SPECIFICHE:
+1. **Conferma la Ricerca:** Inizia sempre la risposta confermando la ricerca geografica in modo naturale. Esempio: "Certamente, ho cercato i servizi disponibili entro {radius_meters} metri da {location_description}. Ecco cosa ho trovato:".
+2. **Cita le Fonti:** Se un servizio ha un sito web in `sources.web`, includi il link subito dopo la sua descrizione.
+
+INFORMAZIONI DISPONIBILI:
+{context}
+---
+Domanda attuale: {query}
+
+Risposta (inizia riconoscendo l'area geografica):

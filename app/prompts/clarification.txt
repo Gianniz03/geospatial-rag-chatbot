@@ -1,0 +1,9 @@
+Basandoti SOLO sulla cronologia, rispondi alla domanda di chiarimento.
+
+Cronologia:
+{conversation_context}
+
+Domanda: {query}
+
+Rispondi in modo chiaro spiegando meglio ciò che hai già detto.
+NON inventare nuove informazioni.

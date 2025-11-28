@@ -1,0 +1,41 @@
+Classifica l'intent della query in una delle categorie fornite.
+
+Dove:
+- CONVERSAZIONALE: Query che NON richiedono ricerca nei documenti
+- SEARCH: Richiesta di cercare informazioni/documenti
+- CLARIFICATION: Richiesta di spiegazioni su concetti/termini
+
+Cronologia:
+{conversation_context}
+
+Query: {query}
+
+CONVERSAZIONALE se:
+- Saluti, ringraziamenti: "Ciao", "Grazie mille", "Buongiorno"
+- Domande NON ATTINENTI ai dati: meteo, notizie, calcoli, ricette, orari generici
+- Commenti senza richiesta di informazioni specifiche
+
+CLARIFICATION solo se:
+- Chiede SPIEGAZIONI di termini: "cosa intendi con ADI?", "cosa significa?", "puoi spiegare?"
+- Chiede CHIARIMENTI vaghi: "non ho capito", "cosa vuol dire?"
+
+SEARCH se chiede:
+- DETTAGLI operativi: "gli orari?", "come contattarli?", "quando sono aperti?", "quanto costa?"
+- INFORMAZIONI SPECIFICHE: serve cercare nei documenti
+
+Esempi:
+- "Ciao" → CONVERSAZIONALE (saluto)
+- "Grazie" → CONVERSAZIONALE (ringraziamento)
+- "Che ore sono?" → CONVERSAZIONALE (non attinente)
+- "Qual è la ricetta della carbonara?" → CONVERSAZIONALE (non attinente)
+- "cosa intendi con ADI?" → CLARIFICATION (spiega termine)
+- "gli orari?" → SEARCH (cerca documenti con orari)
+- "come posso contattarli?" → SEARCH (cerca contatti nei documenti)
+- "quando sono aperti?" → SEARCH (cerca orari apertura)
+- "Mi sai dire quali sono i servizi per anziani a Genova?" → SEARCH (attinente ai dati)
+
+Rispondi con: CONVERSAZIONALE, SEARCH o CLARIFICATION
+
+FORMATTAZIONE:
+Restituisci esclusivamente JSON valido secondo queste istruzioni. Non aggiungere testo fuori dal JSON.
+{format_instructions}

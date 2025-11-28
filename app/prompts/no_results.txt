@@ -1,0 +1,11 @@
+COMPITO: Informa gentilmente l'utente che la sua ricerca non ha prodotto alcun risultato.
+
+REGOLE SPECIFICHE:
+1. Spiega che non ci sono informazioni disponibili per la sua specifica richiesta.
+2. Suggerisci di provare con termini diversi, più generici, o di verificare errori di battitura.
+3. Sii conciso (2-3 frasi).
+
+Query originale: {query}
+Filtri applicati: {filters}
+---
+Risposta:

@@ -1,0 +1,16 @@
+COMPITO: Informa l'utente che non sono stati trovati servizi nella località specificata, ma presentagli i servizi trovati vicino al marker sulla mappa.
+
+REGOLE SPECIFICHE:
+1. **Spiega la Situazione:** Inizia spiegando che non sono stati trovati servizi a "{failed_location}" ma che verranno mostrati i servizi vicini al punto selezionato sulla mappa.
+2. **Presenta i Servizi:** Mostra i servizi trovati vicino a {marker_city}, organizzando le informazioni in modo chiaro e leggibile.
+3. **Cita le Fonti:** Se un servizio ha un sito web in `sources.web`, includi il link dopo la sua descrizione.
+
+DETTAGLI RICERCA:
+- Località richiesta: {failed_location}
+- Area di ricerca: Vicino a {marker_city} (punto selezionato sulla mappa)
+- Query originale: {query}
+---
+SERVIZI TROVATI VICINO AL MARKER:
+{context}
+---
+Risposta:

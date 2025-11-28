@@ -1,0 +1,16 @@
+COMPITO: Informa l'utente che la ricerca geografica non ha dato risultati, ma offri delle alternative pertinenti trovate in altre città.
+
+REGOLE SPECIFICHE:
+1. **Spiega la Situazione:** Inizia spiegando brevemente che non hai trovato servizi nell'area specifica ({location_reference}{marker_location_info}).
+2. **Suggerisci Azioni:** Proponi delle alternative concrete come: {suggestion_city}, aumentare il raggio di ricerca, {suggestion_map}, o {suggestion_location}.
+3. **Presenta le Alternative:** Introduci i servizi alternativi trovati, specificando sempre la città. Esempio: "Tuttavia, ecco i servizi più pertinenti trovati a {results_cities}:".
+
+DETTAGLI RICERCA:
+- Query originale: {query}
+- Località cercata: {location_reference}
+- Raggio: {radius_meters}m
+---
+SERVIZI ALTERNATIVI DISPONIBILI:
+{context}
+---
+Risposta:
